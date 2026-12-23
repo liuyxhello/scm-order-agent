@@ -1,0 +1,22 @@
+server:
+  port: 8080
+  address: 127.0.0.1
+spring:
+  application:
+    name: scm-agent
+  jackson:
+    default-property-inclusion: non_null
+  ai:
+    openai:
+      # 占位值，仅供自动配置创建 bean；默认规则实现不会发起任何请求。
+      # 真正接入时通过环境变量注入，不落代码库。
+      api-key: ${WORKBUDDY_API_KEY:unused}
+      base-url: ${WORKBUDDY_BASE_URL:https://api.invalid}
+      chat:
+        options:
+          model: ${WORKBUDDY_MODEL:hy4flash}
+scm:
+  llm:
+    # 默认 false：规则实现，零积分跑通全流程与评测
+    # 设为 true 并注入上面三个环境变量后启用 Spring AI ChatClient
+    enabled: false
